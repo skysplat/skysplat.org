@@ -10,11 +10,11 @@
     <meta name="keywords" content="{% block keywords %}3D Gaussian Splatting, 3DGS, Gaussian Splatting, Blender, SkySplat, drone photogrammetry, COLMAP, Brush, 3D reconstruction, neural rendering, novel view synthesis, photogrammetry, point cloud, structure from motion{% endblock keywords %}">
     <meta name="author" content="{{ config.extra.author }}">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{% block canonical %}{{ current_url | default(value=config.base_url) }}{% endblock canonical %}">
+    <link rel="canonical" href="{% block canonical %}{{ current_url | default(value=config.base_url) | safe }}{% endblock canonical %}">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
-    <meta property="og:url" content="{% block og_url %}{{ current_url | default(value=config.base_url) }}{% endblock og_url %}">
+    <meta property="og:url" content="{% block og_url %}{{ current_url | default(value=config.base_url) | safe }}{% endblock og_url %}">
     <meta property="og:title" content="{% block og_title %}{{ config.title }} - 3D Gaussian Splatting for Blender{% endblock og_title %}">
     <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
     <meta property="og:image" content="{% block og_image %}{{ get_url(path='images/skysplat_logo1.png') | safe }}{% endblock og_image %}">
@@ -27,7 +27,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "{{ config.title }}",
-      "url": "{{ config.base_url }}",
+      "url": "{{ config.base_url | safe }}",
       "description": "{{ config.description }}",
       "author": {
         "@type": "Organization",
@@ -35,7 +35,7 @@
       },
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "{{ config.base_url }}/search?q={search_term_string}",
+        "target": "{{ config.base_url | safe }}/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -44,16 +44,18 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{% block twitter_url %}{{ current_url | default(value=config.base_url) }}{% endblock twitter_url %}">
+    <meta name="twitter:url" content="{% block twitter_url %}{{ current_url | default(value=config.base_url) | safe }}{% endblock twitter_url %}">
     <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }} - 3D Gaussian Splatting for Blender{% endblock twitter_title %}">
     <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock twitter_description %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ get_url(path='images/skysplat_logo1.png') | safe }}{% endblock twitter_image %}">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ get_url(path='images/skysplat_logo1.png') }}">
+    <link rel="icon" type="image/png" href="{{ get_url(path='images/skysplat_logo1_small.png') | safe }}">
+    <link rel="apple-touch-icon" href="{{ get_url(path='images/skysplat_logo1_small.png') | safe }}">
+    <meta name="theme-color" content="#f5f5f0">
     
     <!-- CSS -->
-    <link rel="stylesheet" href="{{ get_url(path='main.css') }}">
+    <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) | safe }}">
     <link rel="stylesheet" href="{{ get_url(path='css/math.css') }}">
     <link rel="stylesheet" href="{{ get_url(path='css/progressive-images.css') }}">
     
@@ -63,54 +65,56 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
     
     <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path='feed.xml', trailing_slash=false) }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS" href="{{ get_url(path='rss.xml', trailing_slash=false) | safe }}">
     
     {% block extra_head %}{% endblock extra_head %}
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="nav-container">
-                <a href="{{ get_url(path='/') }}" class="logo">
-                    <img src="{{ get_url(path='images/skysplat_logo1.png') }}" alt="SkySplat Logo" class="logo-image">
-                    <span class="logo-text">{{ config.title }}</span>
-                </a>
-                <ul class="nav-menu">
-                    {% for item in config.extra.menu %}
-                    <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-                    {% endfor %}
-                    {% if config.extra.github_username %}
-                    <li>
-                        <a href="https://github.com/kyjohnso/skysplat_blender" target="_blank" rel="noopener noreferrer">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 6px;">
-                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                            </svg>
-                            <span>GitHub</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-            </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="nav-container" aria-label="Main">
+            <a href="{{ get_url(path='/') | safe }}" class="logo">
+                <img src="{{ get_url(path='images/skysplat_logo1_small.png') | safe }}" alt="SkySplat logo" class="logo-image" width="40" height="40">
+                <span class="logo-text">{{ config.title }}</span>
+            </a>
+            <ul class="nav-menu">
+                {% set here = current_path | default(value="/") %}
+                {% for item in config.extra.menu %}
+                {% if item.url == "/" %}{% set active = here == "/" %}{% else %}{% set active = here is starting_with(item.url) %}{% endif %}
+                <li><a href="{{ item.url | safe }}"{% if active %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+                {% endfor %}
+                {% if config.extra.github_username %}
+                <li>
+                    <a class="nav-github" href="https://github.com/kyjohnso/skysplat_blender" target="_blank" rel="noopener noreferrer">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="main">
         {% block content %}{% endblock content %}
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="footer-container">
-            <p>&copy; {{ now() | date(format="%Y") }} {{ config.title }}. Open source project.</p>
-            <p>
-                {% if config.extra.github_username %}
-                <a href="https://github.com/{{ config.extra.github_username }}" class="github-footer-link" target="_blank" rel="noopener noreferrer">
-                    <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                    </svg>
-                    GitHub
-                </a>
-                {% endif %}
-            </p>
+            <div class="footer-brand">
+                <img src="{{ get_url(path='images/skysplat_logo1_small.png') | safe }}" alt="" width="36" height="36" loading="lazy">
+                <p><strong>{{ config.title }}</strong><br>Open-source 3D Gaussian Splatting tools for Blender.</p>
+            </div>
+            <ul class="footer-links">
+                {% for item in config.extra.menu %}
+                <li><a href="{{ item.url | safe }}">{{ item.name }}</a></li>
+                {% endfor %}
+                <li><a href="{{ get_url(path='rss.xml', trailing_slash=false) | safe }}">RSS</a></li>
+                <li><a href="https://github.com/kyjohnso/skysplat_blender" class="github-footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <p class="footer-legal">&copy; {{ now() | date(format="%Y") }} {{ config.title }}. Open source project.</p>
         </div>
     </footer>
     
