@@ -13,6 +13,7 @@ build_search_index = true
 
 # Generate RSS feed and sitemap for SEO
 generate_feeds = true
+feed_filenames = ["rss.xml"]
 feed_limit = 20
 
 # Taxonomies (categories and tags)
@@ -34,6 +35,10 @@ smart_punctuation = true
 author = "SkySplat Team"
 github_username = "kyjohnso"
 email = "your-email@example.com"
+
+# Current addon release, shown on the homepage. Bump both on each release.
+addon_version = "0.5.3"
+addon_release_post = "/blog/skysplat-053-node-editor-native-splats/"
 
 # Navigation menu
 [[extra.menu]]

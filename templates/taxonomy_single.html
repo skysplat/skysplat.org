@@ -19,7 +19,7 @@
                 {% endif %}
             </p>
             {% if page.summary %}
-            <p>{{ page.summary | safe }}</p>
+            <div class="summary">{{ page.summary | safe }}</div>
             {% endif %}
             <a href="{{ page.permalink }}" class="read-more">Read more →</a>
         </article>
