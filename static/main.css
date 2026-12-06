@@ -1072,6 +1072,15 @@ main {
   border-radius: var(--radius-sm);
 }
 
+.page-content .content .video-container {
+  margin: 2rem 0;
+}
+
+.page-content .content .video-container iframe {
+  margin: 0;
+  border-radius: 0;
+}
+
 .page-content .content blockquote {
   margin: 1.5rem 0;
   padding: 0.25rem 0 0.25rem 1.25rem;

@@ -75,6 +75,26 @@ description = "Your hub for 3D Gaussian Splatting in Blender and beyond"
   </p>
 </section>
 
+<section class="home-section">
+  <p class="eyebrow">Tutorial</p>
+  <h2>SkySplat 0.5.3 Walkthrough</h2>
+  <p>A video walkthrough of SkySplat 0.5.3, the current release of the Blender addon for 3D Gaussian Splatting.</p>
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/5XOiT-t4r2Q"
+      title="SkySplat 0.5.3 Walkthrough"
+      loading="lazy"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <p class="btn-row">
+    <a href="/docs/skysplat-blender-walkthrough/" class="btn btn-outline">Written Walkthrough</a>
+  </p>
+</section>
+
 <section class="cta-box">
   <p class="eyebrow">Featured reference</p>
   <h3>The 3DGS Training Pipeline</h3>

@@ -21,6 +21,12 @@ I haven't written a release post since 0.4.0, so this one covers the whole 0.5 s
 
 *One splat from two phone videos (one landscape, one portrait) and nine DSLR photos, reconstructed together.*
 
+If you would rather watch than read, there is a [video walkthrough of 0.5.3](https://youtu.be/5XOiT-t4r2Q):
+
+<div class="video-container">
+  <iframe src="https://www.youtube.com/embed/5XOiT-t4r2Q" title="SkySplat 0.5.3 Walkthrough" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
 ## The pipeline is a node graph now
 
 SkySplat has a new editor type called "SkySplat". Each step of the pipeline is a node: a video or a folder of photos, frame extraction, COLMAP reconstruction, alignment, cameras, and Brush training. You connect them and run them from left to right.
